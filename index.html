@@ -600,5 +600,26 @@ a { color: inherit; }
 })();
 </script>
 <script data-goatcounter="https://yutton421.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- fv-bar-fix: 固定バーはFV表示中は隠し、スクロール後に表示 -->
+<style>
+.contact-bar, .call-bar { transform: translateY(110%); transition: transform .45s ease; }
+.contact-bar.bar-show, .call-bar.bar-show { transform: translateY(0); }
+</style>
+<script>
+(function () {
+  var bar = document.querySelector('.contact-bar, .call-bar');
+  var hero = document.querySelector('.hero');
+  if (!bar) return;
+  if (!hero || !('IntersectionObserver' in window)) { bar.classList.add('bar-show'); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { bar.classList.remove('bar-show'); }
+      else { bar.classList.add('bar-show'); }
+    });
+  }, { threshold: 0 });
+  io.observe(hero);
+})();
+</script>
 </body>
 </html>
